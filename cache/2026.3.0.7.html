@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Zmiany w KS-AOW 2026.3.0.7</title>
+</head>
+<body>
+<h3>----------------------- Zmiany ogólne w systemie KS-AOW ------------------------</h3><br />
+2026.12.07<br />
+  ApwMain [2026.3.0.7]<br />
+  - Zmieniono adres URL dla usług ABD.<br />
+<br />
+  ApwHarm.dll [2026.3.0.7]<br />
+  - Rozwiązano problem z działaniem zadania komunikacji zamówień internetowych<br />
+    z systemem WMS. Problem dotyczył procesu pobierania zamówień internetowych<br />
+    spowodowany nieoptymalnym zapytaniem do bazy danych. Zadanie "Komunikacja<br />
+    z Systemem WMS" dostępne jest w module APW41 –> Administrator -> Plan Zadań.<br />
+<br />
+  Slowniki.dll [2026.3.0.7]<br />
+  - Na karcie pracownika, w zakładce "Konta NFZ", poprawiono komunikat o błędzie<br />
+    logowania przy teście połączenia. Przy MFA komunikat pokazuje też<br />
+    wygenerowany kod TOTP oraz datę i godzinę komputera.<br />
+  - KS-OmniPharm blokady zamawiania - Rozbudowano komunikat o blokadzie dla <br />
+    blokad z opcją wyjątku "Zamówienia z promocji" o treść informującą <br />
+    użytkownika o możliwości zakupu towaru na drodze promocji.	<br />
+<br />
+  MvServer [2026.3.0.7]<br />
+  - Dodano zabezpieczenie przed realizacją płatności przed zakończeniem procesu<br />
+    wydawania leków przez automat. System uniemożliwia dokonanie zapłaty do<br />
+    momentu wydania wszystkich leków przez automat. Wydanie wszystkich leków <br />
+    pozwala prawidłowo dokończyć proces serializacji zachodzący po zapłacie.<br />
+  - Rozwiązano problem z wydawaniem leków z automatu w przypadku opakowań<br />
+    otwartych. W określonych sytuacjach, pomimo zaznaczenia opcji "Otwarte<br />
+    opakowanie", lek mógł zostać wydany z automatu. Wprowadzona poprawka<br />
+    zapewnia prawidłową obsługę tego procesu zgodnie z wybranym sposobem<br />
+    realizacji wydania.<br />
+  - Rozbudowano system logowania oraz prezentacji informacji dotyczących leków<br />
+    wydawanych, przyjmowanych i weryfikowanych przez automat. Wprowadzono<br />
+    bardziej szczegółowy zakres rejestrowanych zdarzeń, co ułatwia monitorowanie<br />
+    pracy automatu oraz identyfikację i analizę potencjalnych problemów<br />
+    związanych z obsługą automatu.<br />
+  - Dodano nowy parametr: "Automat przechowuje tylko opakowania z kodami 2D".<br />
+    Funkcjonalność umożliwia dostosowanie pracy automatu do aktualnych wymagań<br />
+    związanych z serializacją leków. W środowiskach, w których automat<br />
+    przechowuje wyłącznie opakowania oznaczone kodami 2D, parametr pozwala na<br />
+    optymalizację procesu załadunku towaru oraz skrócenie czasu synchronizacji<br />
+    danych.<br />
+<br />
+  RepoCloud [2026.3.0.7]<br />
+  - Modyfikacja obsługi błędów.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW11 -----------------------------</h3><br />
+2026.12.07 [2026.3.0.7]<br />
+  - Raport kasowy: zoptymalizowano zapytania SQL, które na niektórych<br />
+    konfiguracjach bazy danych wykonywały się długo.<br />
+  - Serwis ABD: Zmiana adresów URL dla usług ABD.<br />
+  - KtoMaLek: obsługa rezerwacji z KtoMaLek.pl w kontekście realizacji leku<br />
+    recepturowego.<br />
+  - Okno "Komunikaty z automatu" rozbudowano o informacje dotyczące wyników<br />
+    weryfikacji towarów wydawanych przez automat do wydawania leków. Dzięki<br />
+    rozszerzonemu zakresowi prezentowanych danych użytkownik otrzymuje<br />
+    pełniejszą informację o przebiegu procesu serializacji.<br />
+  - Zadanie z Giełdy Pomysłów: dodano możliwość otwierania szuflady kasy<br />
+    fiskalnej tylko przy płatnościach gotówkowych.<br />
+  - Dodano sprawdzanie czy dokument potwierdzający uprawnienie dodatkowe<br />
+    pacjenta (IB, IW, ZK, PO, AZ, WP, WE) odpowiada uprawnieniu, z którym<br />
+    realizowana jest e-Recepta, np. legitymacja Honorowego Dawcy Krwi nie<br />
+    potwierdza uprawnienia IB. W przypadku niezgodności program wyświetla<br />
+    ostrzeżenie i wymaga wskazania właściwego dokumentu w oknie uprawnień<br />
+    dodatkowych. Typ dokumentu potwierdzającego uprawnienie dodatkowe jest<br />
+    teraz obowiązkowy, tak jak jego numer.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW13 -----------------------------</h3><br />
+2026.12.07 [2026.3.0.7]<br />
+  - Rozwiązano problem z nieprawidłowym filtrowaniem dokumentów w buforze<br />
+    zakupu, występujący przy zawężaniu listy przez wpisywanie z klawiatury<br />
+    fragmentu numeru dokumentu.<br />
+  - Przyspieszono wyświetlanie listy dokumentów w oknie weryfikacji dostawy.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW14 -----------------------------</h3><br />
+2026.12.07 [2026.3.0.7]<br />
+  - Przyspieszono filtrowanie listy pozycji faktur w oknie różnic remanentowych.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW21 -----------------------------</h3><br />
+2026.12.07 [2026.3.0.7]<br />
+  - Rozszerzono eksport w formacie EDI++ o skrót dokumentu KSeF. Ułatwia to<br />
+    systemom zewnętrznym identyfikację dokumentów pochodzących z KSeF.<br />
+  - Funkcję Przekazywanie danych do Insert w formacie EDI++ rozbudowano<br />
+    o parametr Przekaż numer dokumentu bez mnemonika "Typ dokumentu". Niektóre<br />
+    programy Insert nie wymagają mnemonika w połączeniu z numerem dokumentu.<br />
+  - Wapro Fakir: poprawiono przekazywanie kwoty zapłaty do nagłówka dokumentu.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW24 -----------------------------</h3><br />
+2026.12.07 [2026.3.0.7]<br />
+  - Zmieniono adres URL dla usług ABD.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW41 -----------------------------</h3><br />
+2026.12.07 [2026.3.0.7]<br />
+  - W opcjach stanowiska, w zakładce "Urządzenia fiskalne", dodano opcję<br />
+    "Otwieraj szufladę tylko przy płatnościach gotówkowych".<br />
+  - Przyspieszono zamykanie modułu Administrator.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW43 -----------------------------</h3><br />
+2026.12.07 [2026.3.0.7]<br />
+  - Umożliwienie wykonania archiwizacji bazy danych Oracle narzędziem expdp.exe<br />
+    ze stanowiska klienckiego.<br />
+<br />
+<h3>------------------------------ Zmiany w APW_ISOZ -------------------------------</h3><br />
+2026.12.07 [2026.3.0.7]<br />
+  - Pharmind grid: optymalizacja raportowania stanów magazynowych.<br />
+  - Zamówienia automatyczne: obsługa przekazania informacji do systemu KS-AOW<br />
+    o awarii w systemie zamówień.<br />
+  - KtoMaLek: optymalizacja procesu powiadomienia o nowych rezerwacjach.<br />
+<br />
+<h3>------------------------ Zmiany w modułach serwisowych -------------------------</h3><br />
+2026.12.07<br />
+  ApwPlus [2026.3.0.7]<br />
+  - Zaktualizowano strukturę bazy danych.<br />
+<br />
+</body></html>
