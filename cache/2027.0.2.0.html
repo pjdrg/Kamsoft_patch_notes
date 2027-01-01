@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Zmiany w KS-AOW 2027.0.2.0</title>
+</head>
+<body>
+<h3>----------------------- Zmiany ogólne w systemie KS-AOW ------------------------</h3><br />
+2026.12.29<br />
+  Slowniki.dll [2027.0.2.0]<br />
+  - W ramach ciągłego podnoszenia poziomu bezpieczeństwa systemu KS-AOW<br />
+    wprowadzono nowy, silniejszy mechanizm ochrony haseł użytkowników.<br />
+    To kolejny etap prac, po udostępnieniu uwierzytelniania wieloskładnikowego.<br />
+    Aby w pełni skorzystać z nowych zabezpieczeń, każdy użytkownik jednorazowo<br />
+    ustawia nowe hasło. Login pozostaje bez zmian. Program przypomina o tym<br />
+    podczas logowania: hasło można ustawić od razu lub w dogodnym momencie,<br />
+    w ciągu 14 dni od aktualizacji KS-AOW. Po tym terminie ustawienie nowego<br />
+    hasła będzie wymagane do zalogowania się.<br />
+    Rekomendujemy używanie haseł w postaci całych zdań, łatwych do zapamiętania<br />
+    i trudnych do odgadnięcia. Zalecane jest co najmniej 14 znaków oraz hasło<br />
+    nieużywane w innych systemach.<br />
+  - Rozdzielono hasła do systemów KS-AOW i KS-EDE. Hasło użytkownika KS-AOW<br />
+    nie jest już synchronizowane z bazą KS-EDE. Hasło dla KS-EDE można ustawić<br />
+    na karcie pracownika: "[F6] Hasło/PIN" -> "Ustaw lub zmień hasło<br />
+    dla KS-EDE". Funkcja jest dostępna w aptekach korzystających z KS-EDE.<br />
+<br />
+  APWxx, CopyCloud, ApwHarm.dll, ApInetAp.dll [2027.0.2.0]<br />
+  - Dostosowanie interfejsów do wprowadzonych modyfikacji.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW11 -----------------------------</h3><br />
+2026.12.29 [2027.0.2.0]<br />
+  - W związku ze zmianą przepisów paragon z NIP nabywcy do kwoty 450 zł<br />
+    wystawiony od 1 stycznia 2027 nie jest traktowany jako faktura uproszczona.<br />
+    Program nie blokuje wystawienia faktury VAT do takiego paragonu i nie<br />
+    wyświetla ostrzeżenia. Dla sprzedaży do 31 grudnia 2026 działanie programu<br />
+    się nie zmienia.<br />
+  - Przy wpisywaniu NIP na paragon dodano informację o zmianie przepisów.<br />
+    Każdy użytkownik może ją wyłączyć.<br />
+  - Zgodnie z nowelizacją ustawy o refundacji (art. 6 ust. 2a pkt 2) od<br />
+    1 stycznia 2027 obniżka odpłatności pacjenta za leki z załącznika G2<br />
+    wzrasta z 15% do 30%. Na mocy przepisu przejściowego wykaz leków<br />
+    refundowanych na 1 stycznia 2027 ustalono jednak według dotychczasowych<br />
+    przepisów, z obniżką 15%. Przepisy nie określają wprost, którą obniżkę<br />
+    stosować w tym okresie w kwotach wyliczanych przez aptekę (np. dopłata<br />
+    ponad limit dla uprawnień ZK, IW i PO).<br />
+    Do 31 marca 2027 program domyślnie stosuje w tych kwotach 15%, zgodnie<br />
+    z wykazem. Stawkę 30% można wybrać w opcjach APW11. Od 1 kwietnia 2027<br />
+    program stosuje 30%.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW31 -----------------------------</h3><br />
+2026.12.29 [2027.0.2.0]<br />
+  - Dodano obsługę identyfikatora zbiorczego KSeF w płatnościach za faktury<br />
+    od dostawców. Przy opłacaniu jednym poleceniem przelewu co najmniej dwóch<br />
+    faktur z numerem KSeF program pobiera z KSeF identyfikator zbiorczy<br />
+    i wpisuje go w tytule przelewu. Przy płatności za jedną fakturę w tytule<br />
+    podawany jest jej numer KSeF. Dotyczy to również mechanizmu podzielonej<br />
+    płatności (Split Payment).<br />
+    Podawanie tych numerów będzie obowiązkowe od 1 stycznia 2027. Dla przelewów<br />
+    z wcześniejszą datą program pyta, czy je podać.<br />
+    Pobieranie identyfikatora zbiorczego wymaga licencji pharmind XF.<br />
+    Przelewy z identyfikatorem zbiorczym oznaczono ikoną na liście poleceń<br />
+    przelewu.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW41 -----------------------------</h3><br />
+2026.12.29 [2027.0.2.0]<br />
+  - W związku z nowelizacją ustawy o refundacji (art. 6 ust. 2a pkt 2) dodano<br />
+    opcję APW11 -> Ustawienia globalne -> "Obniżka odpłatności dla leków<br />
+    z zał. G2 w kwotach wyliczanych przez aptekę (wykaz na 1.01.2027)".<br />
+    Dostępne wartości: 15% (domyślnie) lub 30%. Opcja dotyczy sprzedaży<br />
+    od 1 stycznia do 31 marca 2027.<br />
+<br />
+<h3>-------------------------------- Zmiany w iRap ---------------------------------</h3><br />
+2026.12.29 [2027.0.2.0]<br />
+  - Dostosowanie interfejsów do wprowadzonych modyfikacji.<br />
+<br />
+<h3>------------------------ Zmiany w modułach serwisowych -------------------------</h3><br />
+2026.12.29<br />
+  ApwPlus [2027.0.2.0]<br />
+  - Zaktualizowano strukturę bazy danych.<br />
+  - Zmieniono sposób zapisu haseł użytkowników. Podczas aktualizacji<br />
+    dotychczasowe hasła są automatycznie przekształcane do nowej postaci,<br />
+    a każdy użytkownik otrzymuje 14 dni na ustawienie nowego hasła.<br />
+<br />
+  WaUtil [2027.0.2.0]<br />
+  - Dostosowanie interfejsów do wprowadzonych modyfikacji.<br />
+<br />
+</body></html>

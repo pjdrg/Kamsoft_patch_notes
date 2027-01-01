@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Zmiany w KS-AOW 2027.1.0.0</title>
+</head>
+<body>
+<h3>----------------------- Zmiany ogólne w systemie KS-AOW ------------------------</h3><br />
+2026.12.30<br />
+  ApwMain [2027.1.0.0]<br />
+  - Dodano automatyczny import słownika ICD-10 podczas uruchamiania programu.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW11 -----------------------------</h3><br />
+2026.12.30 [2027.1.0.0]<br />
+  - Recepta farmaceutyczna: w związku ze zmianą przepisów od 1 stycznia 2027<br />
+    dodano możliwość podania rozpoznania (kodu ICD-10) na e-Recepcie<br />
+    farmaceutycznej. Kod wybiera się ze słownika ICD-10 [F7] lub wpisuje<br />
+    ręcznie.<br />
+  - Recepta farmaceutyczna: od 1 stycznia 2027 weryfikacja historii recept<br />
+    pacjenta jest wymagana przed wystawieniem każdej refundowanej recepty<br />
+    farmaceutycznej. Historia obejmuje wszystkie leki i jest dostępna także<br />
+    dla pacjentów bez numeru PESEL.<br />
+  - Rozwiązano problem, który mógł powodować zamknięcie programu podczas<br />
+    uruchamiania sprzedaży.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW23 -----------------------------</h3><br />
+2026.12.30 [2027.1.0.0]<br />
+  - Dostosowanie interfejsĂłw do wprowadzonych modyfikacji.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW41 -----------------------------</h3><br />
+2026.12.30 [2027.1.0.0]<br />
+  - Repozytorium DRR: zwiększono bezpieczeństwo generowania klucza szyfrowania<br />
+    dokumentów.<br />
+<br />
+<h3>---------------------------- Zmiany w module APW44 -----------------------------</h3><br />
+2026.12.30 [2027.1.0.0]<br />
+  - Dodano import słownika ICD-10 (Narzędzia -> Aktualizacja baz słownikowych<br />
+    -> Słownik ICD-10 (CeZ)).<br />
+<br />
+<h3>------------------------ Zmiany w modułach serwisowych -------------------------</h3><br />
+2026.12.30<br />
+  ApwPlus [2027.1.0.0]<br />
+  - Zaktualizowano strukturę bazy danych.<br />
+<br />
+  WaUtil [2027.1.0.0]<br />
+  - Dostosowanie interfejsów do wprowadzonych modyfikacji.<br />
+<br />
+</body></html>
